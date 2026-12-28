@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>긴급 보안 공지 | 냠냠이 타워 디펜스</title>
+  <style>
+    :root{
+      --bg:#080a0f;
+      --panel:#10141d;
+      --panel-2:#141a25;
+      --line:rgba(255,255,255,.09);
+      --text:#f4f6fb;
+      --muted:#9aa5b6;
+      --soft:#c4cbd6;
+      --red:#ff515d;
+      --red-2:#c9253c;
+      --amber:#ffbd69;
+      --green:#70d6a3;
+      --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; min-height:100vh; color:var(--text);
+      font-family:Inter,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -12%,rgba(75,36,57,.32),transparent 46%),
+        radial-gradient(ellipse at 92% 55%,rgba(95,24,38,.12),transparent 34%),
+        var(--bg);
+      line-height:1.6;
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom,black,transparent 85%);
+    }
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto;position:relative}
+    .topbar{
+      border-bottom:1px solid var(--line);
+      background:rgba(8,10,15,.78);backdrop-filter:blur(14px);
+    }
+    .topbar-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+    .brand-mark{
+      width:39px;height:39px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(145deg,#ff6970,#a91636);
+      box-shadow:0 8px 25px rgba(217,35,62,.25);
+      font-weight:1000;font-size:17px;color:white;
+    }
+    .brand-name{font-weight:850;letter-spacing:-.04em;font-size:15px}
+    .brand-sub{display:block;margin-top:1px;color:#7f8a9c;font-size:10px;letter-spacing:.16em;font-weight:700}
+    .top-meta{display:flex;align-items:center;gap:10px;color:#8e98a8;font-size:11px;font-weight:700;letter-spacing:.12em}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.6s infinite}
+    main{padding:54px 0 70px}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:#ff7b83;font-size:11px;font-weight:900;letter-spacing:.2em}
+    .eyebrow:before{content:"";width:24px;height:1px;background:var(--red)}
+    .hero{
+      position:relative;overflow:hidden;border:1px solid rgba(255,95,109,.23);
+      border-radius:22px;padding:clamp(26px,5vw,54px);
+      background:
+       radial-gradient(ellipse at 100% 0%,rgba(193,36,62,.18),transparent 42%),
+       linear-gradient(135deg,rgba(24,19,28,.98),rgba(13,17,25,.98) 65%);
+      box-shadow:0 24px 90px rgba(0,0,0,.28);
+    }
+    .hero:after{
+      content:"!";position:absolute;right:5%;top:6%;font-size:clamp(150px,26vw,290px);
+      line-height:1;font-weight:1000;color:rgba(255,255,255,.025);pointer-events:none;
+    }
+    .hero-content{position:relative;z-index:1;max-width:760px}
+    .severity{
+      display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:7px;
+      color:#ff8790;background:rgba(255,81,93,.10);
+      border:1px solid rgba(255,81,93,.25);font-size:10px;font-weight:900;letter-spacing:.13em;
+    }
+    .severity .live-dot{width:6px;height:6px}
+    h1{margin:24px 0 16px;font-size:clamp(36px,7vw,68px);line-height:1.08;letter-spacing:-.075em;font-weight:900}
+    h1 .accent{color:#ff646e}
+    .hero-copy{max-width:650px;margin:0;color:#bbc3d0;font-size:clamp(14px,1.6vw,16px);line-height:1.95}
+    .hero-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:30px}
+    .incident-id{color:#788497;font:11px ui-monospace,SFMono-Regular,monospace;letter-spacing:.08em}
+    .status-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:rgba(255,189,105,.09);border:1px solid rgba(255,189,105,.2);color:var(--amber);font-size:11px;font-weight:800}
+    .status-pill i{width:6px;height:6px;background:var(--amber);border-radius:50%}
+    .section{margin-top:27px}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:0 0 13px}
+    .section-heading h2{font-size:15px;margin:0;font-weight:850;letter-spacing:-.03em}
+    .section-heading span{font-size:10px;color:#778295;font-weight:800;letter-spacing:.14em}
+    .grid{display:grid;grid-template-columns:1.12fr .88fr;gap:14px}
+    .card{
+      border:1px solid var(--line);border-radius:16px;padding:23px;
+      background:linear-gradient(145deg,rgba(20,26,37,.96),rgba(14,18,27,.96));
+    }
+    .card-label{color:#8995a7;font-size:10px;font-weight:900;letter-spacing:.16em}
+    .incident-time{font-size:clamp(25px,4vw,34px);font-weight:900;letter-spacing:-.055em;margin:8px 0 4px}
+    .card-note{margin:0;color:#9ba6b6;font-size:12px;line-height:1.8}
+    .reopen-card{border-color:rgba(255,81,93,.24);background:linear-gradient(145deg,rgba(52,22,33,.72),rgba(18,20,30,.98))}
+    .reopen-card .incident-time{color:#ff7a83}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:13px}
+    .step{position:relative;padding:17px 17px 5px 0}
+    .step:not(:last-child):after{content:"";position:absolute;left:8px;right:0;top:22px;height:1px;background:linear-gradient(90deg,#71323d,rgba(113,50,61,.25))}
+    .step-head{display:flex;align-items:center;gap:9px;position:relative;z-index:1}
+    .step-num{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;background:#2b1b25;border:1px solid #87404b;color:#ff9ba1;font-size:9px;font-weight:900}
+    .step strong{font-size:12px}
+    .step p{margin:11px 0 0 26px;color:#8792a3;font-size:11px;line-height:1.7}
+    .notice-box{
+      display:grid;grid-template-columns:25px 1fr;gap:13px;padding:21px 22px;
+      border:1px solid rgba(255,189,105,.19);border-radius:14px;
+      background:rgba(255,189,105,.045);
+    }
+    .notice-icon{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:rgba(255,189,105,.12);color:var(--amber);font-weight:900}
+    .notice-box h3{margin:0 0 7px;font-size:13px;color:#ffe0b5}
+    .notice-box p{margin:0;color:#b8b6b5;font-size:12px;line-height:1.9}
+    .notice-box p+p{margin-top:8px}
+    .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .action{
+      border:1px solid var(--line);border-radius:13px;padding:18px;background:rgba(17,22,32,.86);
+      display:flex;gap:13px;align-items:flex-start;
+    }
+    .action-icon{flex:0 0 29px;height:29px;border-radius:9px;display:grid;place-items:center;background:#202938;color:#d6deeb;font-size:13px;font-weight:900}
+    .action h3{margin:1px 0 5px;font-size:12px}
+    .action p{margin:0;color:#929eae;font-size:11px;line-height:1.8}
+    .footer{
+      margin-top:35px;padding-top:20px;border-top:1px solid var(--line);
+      display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#657184;font-size:10px;line-height:1.8;
+    }
+    .footer strong{color:#9da7b6;font-weight:700}
+    .clock{color:#8e99aa;font:10px ui-monospace,SFMono-Regular,monospace}
+    @keyframes blink{50%{opacity:.35;box-shadow:0 0 3px var(--red)}}
+    @media(max-width:700px){
+      main{padding:30px 0 48px}
+      .grid{grid-template-columns:1fr}
+      .timeline{grid-template-columns:1fr;gap:9px}
+      .step{padding:5px 0}
+      .step:not(:last-child):after{left:8px;right:auto;top:20px;bottom:-16px;width:1px;height:auto;background:linear-gradient(180deg,#71323d,rgba(113,50,61,.25))}
+      .step p{margin:4px 0 0 26px}
+    }
+    @media(max-width:480px){
+      .wrap{width:min(var(--max),calc(100% - 28px))}
+      .topbar-inner{height:65px}
+      .top-meta{font-size:9px;letter-spacing:.06em}
+      .brand-name{font-size:13px}
+      .hero{border-radius:17px}
+      .actions{grid-template-columns:1fr}
+      .section-heading span{font-size:9px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#" aria-label="냠냠이 타워 디펜스">
+        <span class="brand-mark">냠</span>
+        <span><span class="brand-name">냠냠이 타워 디펜스</span><span class="brand-sub">NYAMYAMI TOWER DEFENSE</span></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span> SECURITY RESPONSE CENTER</div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-content">
+        <div class="eyebrow">SERVICE STATUS / IMPORTANT NOTICE</div>
+        <div style="margin-top:22px">
+          <span class="severity"><i class="live-dot"></i> 긴급 · 보안 사고 대응 중</span>
+        </div>
+        <h1 id="main-title">서비스<br><span class="accent">일시 중단 안내</span></h1>
+        <p class="hero-copy">
+          냠냠이 타워 디펜스 운영 과정에서 관리자 비밀번호가 부적절하게 사용된 정황이 적발되었으며, 관리자 비밀번호 유출 사실도 확인되어 긴급 보안 조치를 진행하고 있습니다.
+          관리자 권한의 추가 오남용과 무단 접근을 막기 위해 서비스 접속을 일시적으로 제한합니다.
+          아래 안내와 이용자 조치 사항을 반드시 확인해 주십시오.
+        </p>
+        <div class="hero-bottom">
+          <span class="status-pill"><i></i> 보안 점검 및 조치 진행 중</span>
+          <span class="incident-id">INCIDENT NO. YTD-20261228-01</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="사고 및 복구 일정">
+      <div class="section-heading">
+        <h2>사고 및 복구 일정</h2>
+        <span>INCIDENT TIMELINE</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-label">INCIDENT CONFIRMED</div>
+          <div class="incident-time">12월 28일 · 12시경</div>
+          <p class="card-note">관리자 비밀번호 유출 및 부적절한 사용 정황 확인<br>서비스 접근 제한 및 긴급 대응 시작</p>
+        </article>
+        <article class="card reopen-card">
+          <div class="card-label">TARGET RESTORATION</div>
+          <div class="incident-time">오늘 오후 7시</div>
+          <p class="card-note">보안 조치 완료 및 점검 통과 시<br>서비스 재개 예정</p>
+        </article>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="timeline">
+          <div class="step">
+            <div class="step-head"><span class="step-num">01</span><strong>사고 확인</strong></div>
+            <p>관리자 비밀번호 부적절 사용 정황 및 유출 확인</p>
+          </div>
+          <div class="step">
+            <div class="step-head"><span class="step-num">02</span><strong>긴급 보안 조치</strong></div>
+            <p>접근 제한 및 계정 보호를 위한 점검</p>
+          </div>
+          <div class="step">
+            <div class="step-head"><span class="step-num">03</span><strong>서비스 재개</strong></div>
+            <p>점검 완료 후 19:00 재개 목표</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>이용자 안내 사항</h2>
+        <span>PLEASE READ CAREFULLY</span>
+      </div>
+      <div class="notice-box">
+        <div class="notice-icon">!</div>
+        <div>
+          <h3>보안 조치가 완료될 때까지 다음 사항을 지켜 주십시오.</h3>
+          <p>현재 사이트에서 관리자 계정에 접근하거나 비밀번호를 입력하지 마십시오. 운영진을 사칭하는 메시지나 출처가 불분명한 링크에도 주의해 주십시오.</p>
+          <p>관리자 비밀번호와 동일하거나 유사한 비밀번호를 다른 서비스에서도 사용하고 있다면, 해당 서비스의 공식 웹사이트나 앱을 통해 즉시 변경해 주십시오. 관리자 권한을 이용한 비정상적인 변경이나 낯선 활동이 의심되는 경우 운영진의 후속 안내를 기다려 주시기 바랍니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <h2>지금 이용자가 해야 할 일</h2>
+        <span>ACCOUNT SAFETY</span>
+      </div>
+      <div class="actions">
+        <article class="action">
+          <div class="action-icon">01</div>
+          <div><h3>로그인 및 정보 입력 중단</h3><p>서비스 재개 공지가 있기 전까지 로그인이나 비밀번호 입력을 시도하지 마십시오.</p></div>
+        </article>
+        <article class="action">
+          <div class="action-icon">02</div>
+          <div><h3>같은 비밀번호 사용 여부 확인</h3><p>다른 사이트에서도 관리자 비밀번호와 같거나 유사한 비밀번호를 사용한다면 각 서비스의 공식 경로에서 변경하십시오.</p></div>
+        </article>
+        <article class="action">
+          <div class="action-icon">03</div>
+          <div><h3>의심스러운 연락 주의</h3><p>관리자 비밀번호나 인증번호를 요구하는 운영진 사칭 메시지에 응답하지 마십시오.</p></div>
+        </article>
+        <article class="action">
+          <div class="action-icon">04</div>
+          <div><h3>후속 공지 확인</h3><p>서비스 재개 여부와 추가 안내는 운영진이 게시하는 공지를 기준으로 확인하십시오.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>냠냠이 타워 디펜스</strong> · 보안 사고 안내<br>본 페이지는 서비스 임시 중단 및 이용자 보호 조치를 안내합니다.</div>
+      <div class="clock" id="local-clock">LOCAL TIME · --:--:--</div>
+    </footer>
+  </main>
+
+  <script>
+    // 방문자의 기기 시간을 표시합니다. 서버 시간이나 사고 발생 시각을 의미하지 않습니다.
+    const clock = document.getElementById("local-clock");
+    function updateClock(){
+      const now = new Date();
+      const time = new Intl.DateTimeFormat("ko-KR", {
+        hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false
+      }).format(now);
+      clock.textContent = "LOCAL TIME · " + time;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
